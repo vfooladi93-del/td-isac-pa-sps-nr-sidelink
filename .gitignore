@@ -1,0 +1,22 @@
+# Python & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Large raw outputs & archives (archived on Zenodo; see data/CHECKSUMS.txt)
+data/raw/
+results/
+*.zip
+*.tar.gz
+
+# Notebooks & OS clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.log

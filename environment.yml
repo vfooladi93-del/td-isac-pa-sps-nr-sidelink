@@ -1,0 +1,13 @@
+name: td-isac-pa-sps
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11.2
+  - pip
+  - pip:
+      - numpy==2.1.3
+      - pandas==2.2.3
+      - scipy==1.15.2
+      - PyYAML==6.0
+      - matplotlib==3.10.1

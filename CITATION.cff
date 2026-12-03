@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this simulator or data archive, please cite the paper below."
+title: "TD-ISAC-Assisted Position-Aware Scheduling for Robust 5G NR Mode 2 Sidelink"
+version: 1.0.0
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/<your-username>/td-isac-pa-sps-nr-sidelink"
+doi: "DOI: to be added after Zenodo deposit"
+authors:
+  - family-names: "Fooladi"
+    given-names: "Vahid"
+  - family-names: "Azmi"
+    given-names: "Paeiz"
+  - family-names: "Mokari"
+    given-names: "Nader"
+  - family-names: "Saeedi"
+    given-names: "Hamid"
+preferred-citation:
+  type: article
+  title: "TD-ISAC-Assisted Position-Aware Scheduling for Robust 5G NR Mode 2 Sidelink"
+  journal: "IEEE Transactions on Vehicular Technology (under review, VT-2026-04037)"
+  year: 2026
+  authors:
+    - family-names: "Fooladi"
+      given-names: "Vahid"
+    - family-names: "Azmi"
+      given-names: "Paeiz"
+    - family-names: "Mokari"
+      given-names: "Nader"
+    - family-names: "Saeedi"
+      given-names: "Hamid"
