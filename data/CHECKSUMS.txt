@@ -1,0 +1,7 @@
+# SHA-256 Checksums for Zenodo Raw Per-Seed Archive (data_archive.zip)
+e43a127685776b1d14bc991116c01eff6fbf955fa6a5a8e06f9f88c69c5163fc  data_archive.zip (1,000,003 bytes)
+c468ac841830bb6c138815a156235a65dd6fcb66322a7a992192ecc53609ffed  nsweep_final_raw.csv (1,663,504 bytes)
+17b73071f8dfdd58f002967b98439db52753ff02ef1eb0e5681598e26b55993a  matched_budget_baselines_raw.csv (1,522,356 bytes)
+3c0e9c64a3cdd0931d7bbf3f3f82cc60180543269f45a67b484b91f900c90aca  anchor_coldstart_raw.csv (8,829 bytes)
+9166529dd9a4d5054d68e68c1662a0f502d9538634bbab2cc8b3d3b9cbd5e860  mobility_extrap_paired_raw.csv (24,315 bytes)
+09357a0a38f5dac82bb34dfa0b1ad45602a4323590bef979957715237d1a560d  e1_50s_G2_Headline_bg080_scaled_unmatched_default.csv (1,141,280 bytes)

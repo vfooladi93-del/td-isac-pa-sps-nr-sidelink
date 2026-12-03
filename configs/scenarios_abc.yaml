@@ -1,0 +1,17 @@
+name: Cross-Scenario Panel (Scenarios A, B, C)
+description: Density-matched cross-scenario sweep (4..14 veh/lane-km) across urban
+  intersection (A), highway (B), and convoy/relay (C)
+environment: V2_G5_bg060
+scenarios:
+- A
+- B
+- C
+densities_veh_per_km_lane:
+- 4
+- 6
+- 8
+- 10
+- 12
+- 14
+G: 5
+Q: 5

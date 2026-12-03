@@ -1,0 +1,8 @@
+name: Cfg-2 bg=0.40 (V1_bg040)
+description: Cfg-2 background-load sensitivity at 40% background load
+environment: V1_bg040
+scenario: B
+G: 2
+bg_load_frac: 0.4
+bg_mode: scaled
+alpha_pl: 3.0

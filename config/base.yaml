@@ -1,0 +1,173 @@
+# TD-ISAC PA-SPS simulator configuration (VT-2026-04037 revision support).
+#
+# Convention:
+#   values with no tag are taken from the manuscript (Table III, equations
+#   or Section VI text; the source is given in the trailing comment).
+#   values tagged  "UNSPECIFIED-DEFAULT (OQ-xx)"  are NOT given in the
+#   manuscript.  They are documented in OPEN_QUESTIONS.md, chosen before any
+#   result was seen, and must never be tuned on the proposed method.
+#   values tagged  "CALIBRATED (CAL-xx)"  were changed from their default by
+#   the procedure in CALIBRATION_LOG.md (calibration seeds only).
+
+meta:
+  manuscript: "VT-2026-04037 Rev1 (PDF dated 2026-10-28)"
+  config_version: 3
+
+run:
+  n_superframes: 1000          # Table III: N_SF,total = 1000 SF (100 s)
+  warmup_superframes: 100      # Table III: first 100 SF excluded, all methods
+  n_seeds: 50                  # Table III: 50 runs/point
+  eval_seed_base: 1000         # UNSPECIFIED-DEFAULT (OQ-01): evaluation seeds 1000..1049
+  calib_seed_base: 900000      # UNSPECIFIED-DEFAULT (OQ-01): calibration seeds, disjoint from evaluation
+
+superframe:
+  T_SF_ms: 100.0               # Table III
+  N_s: 100                     # Table III
+  T_slot_ms: 1.0               # Table III (= T_SF/N_s, Eq. 1)
+  # Legacy operating point x*: TD-ISAC slot indices (0-based) digitised from
+  # Fig. 1(c) vector paths (FSAA-LS bars).  NOTE: its cyclic max gap is 22 slots
+  # (80 -> 102), which violates (C2) Delta_AoI = 20 ms.  See OPEN_QUESTIONS OQ-26.
+  x_star_tdisac_slots: [2, 3, 4, 12, 13, 22, 23, 24, 34, 35, 44, 45, 46, 56, 57, 67, 68, 78, 79, 80]
+  # C2-feasible operating point x_feas* (max cyclic gap = 20 slots <= Delta_AoI = 20 ms, WP-F3):
+  x_star_c2_feasible_slots: [2, 3, 4, 12, 13, 22, 23, 24, 34, 35, 44, 45, 46, 56, 57, 67, 68, 78, 79, 82]
+  fixed_split_tdisac_slots: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95]  # Fig. 1(c) red bars
+
+phy:
+  fc_GHz: 5.9                  # Table III
+  W_MHz: 20.0                  # Table III
+  Ptx_dBm: 23.0                # Table III
+  Gamma_th_dB: 5.0             # Table III (SINR threshold)
+  R_SL_m: 300.0                # Table III (sensing / SCI decoding radius)
+  pdr_range_m: null            # Gate 2 R1: receiver evaluation range (null -> R_SL_m = 300 m)
+  N_sub: 20                    # Table III
+  shadow_sigma_dB: 4.0         # Table III
+  K_rice_dB: 3.0               # Table III
+  pathloss_model: "logdist"    # UNSPECIFIED-DEFAULT (OQ-02): Table III says only "distance-dependent path loss"
+  pathloss_exponent: 2.0       # UNSPECIFIED-DEFAULT (OQ-02): 2.0 = free space; equals TR 37.885 highway-LOS slope
+  pathloss_ref_dB_at_1m: null  # null -> free-space value at 1 m for fc (47.86 dB at 5.9 GHz)
+  noise_figure_dB: 9.0         # UNSPECIFIED-DEFAULT (OQ-03): 9 dB, value used in both reference papers [11],[19]
+  antenna_gain_dBi: 0.0        # UNSPECIFIED-DEFAULT (OQ-03)
+  subchannels_per_cam: 1       # UNSPECIFIED-DEFAULT (OQ-09): manuscript Geo-SPS text uses single-subchannel units
+  shadow_redraw: "per_superframe_iid_symmetric"   # UNSPECIFIED-DEFAULT (OQ-04)
+  fading_redraw: "per_superframe_per_link"        # UNSPECIFIED-DEFAULT (OQ-04)
+  sensing_visibility: "disk_RSL"   # Sec. V-A Stage 1: "vehicles outside R_SL are invisible to RSSI sensing"
+  half_duplex: true            # UNSPECIFIED-DEFAULT (OQ-10): standard NR sidelink half-duplex
+
+mac:
+  theta_busy_dBm: -94.0        # Table III (Gamma_busy)
+  K_sense_sf: 10               # Table III: K_sense = 1000 slots (10 SF)
+  T_SPS_sf: 10                 # Table III
+  T_DS_sf: 1                   # Table III
+  p_re: 0.10                   # Table III
+  delta_DS: 0.30               # Table III (rho_DS / delta_DS default)
+  delta_DS_mode: "fixed"       # Gate 2 B2: "fixed" or "demand_sized" (clip(k * DS_demand / total_units, 0.02, 0.30))
+  delta_DS_k: 1.5              # Gate 2 B2: k = 1.5
+  enable_ds_in_B: false        # Gate 2 B1: add Poisson 0.1 pkt/SF/veh DS traffic in Scenario B when true
+  enable_ds_in_C: true         # Scenario C carries DS relay traffic
+  ds_pool_partition: "by_subchannel"   # UNSPECIFIED-DEFAULT (OQ-17)
+  ds_pool_in_periodic_only_scenarios: true  # manuscript Sec. V-D: 1120-resource SPS pool at x* (70 % of 1600)
+  nr_std_uses_partition: false  # UNSPECIFIED-DEFAULT (OQ-17): NR-Std uses full grid unless NR-Std-PARTITIONED
+  equal_pool_mode: null        # Stage 1 WP-A5 equal-pool modes (null = standard)
+  empty_candidate_action: "defer"      # Remark 1 (Sec. V-A): defer to next communication slot
+  nr_std_20pct_rule: false     # Gate 2 C4: false = manuscript (a), true = 3GPP lowest-20% RSSI (b)
+  nr_std_reevaluation: false   # UNSPECIFIED-DEFAULT (OQ-28)
+  selection_epoch: "superframe_boundary"  # UNSPECIFIED-DEFAULT (OQ-30)
+
+pasps:
+  w_phy: 0.30                  # Table III
+  w_cbr: 0.30                  # Table III
+  w_occ: 0.40                  # Table III
+  beta: 5.0                    # Table III
+  gamma_per_m: 0.01            # Table III
+  T_stale_sf: 1                # Table III
+  T_hold_sf: 3                 # Table III
+  eps_rho: 1.0e-9              # UNSPECIFIED-DEFAULT (OQ-16): epsilon in Eq. (70)
+  interference_estimate: "window_mean_rssi_plus_noise"  # UNSPECIFIED-DEFAULT (OQ-18): I_hat in Eq. (71)
+  sensing_scope: "printed"     # Gate 2 C1: "printed" (Stage 1 disk scope) vs "energy_all" (all transmitters RSSI)
+  cbr_mode: "printed"          # WP-A1 / C3: "printed" (Eq. 28), "lower_thr" (theta_busy - Delta), "drop" (w_cbr=0 renorm)
+  cbr_delta_db: 0.0            # WP-A1: Delta in {3, 6, 10} dB when cbr_mode == "lower_thr"
+  phi_mode: "window_mean"      # WP-A2: "printed" (above-thr only) vs "window_mean" (incl. sub-threshold energy)
+  subthreshold_scope: "in_range"  # WP-A2 diagnostic: "in_range" vs "all_subthreshold"
+  rho_mode: "sum"              # WP-A3 / C3: "sum" (Eq. 70), "exp" (1 - exp(-Psi)), "max" (Psi / max_q Psi)
+  oracle_srr_2rsl: false       # WP-A6 diagnostic (non-implementable): ground-truth SRR up to 2 R_SL
+  srr_record_timestamp: "anchor_generation"  # legacy reading of (21); corrected = "source_sci"
+  kinematic_extrapolation: false             # WP-D: extrapolate p_hat_k(t0) = p_k(t_src) + v_k * (t0 - t_src)
+  srr_pos_noise_std_m: 0.0     # WP-D: optional synthetic SRR position error std (m)
+  N_miss: 1                    # UNSPECIFIED-DEFAULT (OQ-22): Eq. (22)
+  prediction_horizon_ms: 0.0   # UNSPECIFIED-DEFAULT (OQ-27): Delta in p_hat(t+Delta)
+  fallback_scope: "own_section"  # Algorithm 1 lines 7-8 (AnchorFail of the deciding vehicle's section)
+
+anchor:
+  election: "legacy_ground_truth"   # legacy: Eq. (16) without blue terms; corrected = "local"
+  eta_vel_s: 0.0               # blue Eq. (16): swept in {0, 1, 2, 4} s in WP-C1
+  delta_hys_m: 0.0             # blue Eq. (16): swept in {0, 10, 20, 40} m in WP-C1
+  tau_max_ms: 0.0              # Eq. (18): swept in {0, 2, 5, 10} ms in WP-C2
+  R_ISAC: 4                    # Table III
+  B_ISAC_bits: 512             # Table III
+  opportunity_mapping: "index_mod_Nsub_to_slotgroup"  # Author Decision 5: keep OQ-13 mapping
+  election_period_sf: 1        # UNSPECIFIED-DEFAULT (OQ-22)
+  deduplicate_by_veh_id: true  # WP-C4: deduplicate multi-cell vehicles by vehicle ID
+
+road:
+  L_v_m: 5.0                   # Sec. VI-A
+  t_gap_s: 1.5                 # Sec. VI-A
+
+traffic:
+  cam_rate_hz: 10.0            # Table III
+  cam_bytes: 300               # Table III
+  ds_rate_pkt_per_sf_per_veh: 0.1   # Table III default; swept to 0.3 in C
+  ds_bytes: 500                # Table III
+
+relay:
+  kappa: 0.5                   # Table III
+  p_succ_ref: 0.95             # Table III
+  a_fwd_bar: 0.05              # Table III
+  alpha_relay: 1.0             # UNSPECIFIED-DEFAULT (OQ-19)
+  N_bar_h: null                # UNSPECIFIED-DEFAULT (OQ-19): null -> measured max |V_h| in the run
+  lambda_relay: 0.1            # UNSPECIFIED-DEFAULT (OQ-19): set equal to the DS rate
+  buffer_capacity_pkts: 10     # UNSPECIFIED-DEFAULT (OQ-20)
+  max_retries: 3               # UNSPECIFIED-DEFAULT (OQ-20)
+  deadline_ms: 100.0           # UNSPECIFIED-DEFAULT (OQ-20)
+  alpha_CBR: 0.5               # UNSPECIFIED-DEFAULT (OQ-19): Eq. (79)
+
+optimizer:
+  K: 500                       # Table III
+  K_final: 1000                # Table III
+  n_start: 10                  # Table III
+  I_max: 1000                  # Table III
+  lambda1: 1.0                 # Table III
+  lambda2: 0.5                 # Table III
+  lambda3: 0.5                 # Table III
+  Delta_AoI_ms: 20.0           # Table III
+  s_safety: 1                  # UNSPECIFIED-DEFAULT (OQ-21): (C1), only ">= 1" given
+  L_anch_bits: null            # UNSPECIFIED-DEFAULT (OQ-14): null -> computed from payload model
+  rate_units: "bit_per_s"      # Eq. (52) literal; see OQ-21
+
+scenarios:
+  A:
+    name: "urban intersection"
+    geometry: "four_arm_intersection"
+    size_m: 400.0              # Table III: 400 m x 400 m
+    lanes_per_direction: 1     # UNSPECIFIED-DEFAULT (OQ-25)
+    N_veh: [20, 32, 44]        # Table III
+    v_kmh: [20.0, 50.0]        # Table III
+    outage_sf: [50, 80]        # Sec. VI-C / Fig. 1(d)
+    outage_window_sf: 120      # Fig. 1(d) x-axis 0..120
+  B:
+    name: "highway hidden-node stress"
+    geometry: "ring_highway"   # UNSPECIFIED-DEFAULT (OQ-08): ring wrap to keep density constant over 100 s
+    length_m: 1500.0           # Table III
+    lanes_per_direction: 3     # Table III
+    lane_width_m: 3.5          # UNSPECIFIED-DEFAULT (OQ-08)
+    N_veh: [24, 36, 48, 60]    # Table III
+    v_kmh: [90.0, 130.0]       # Table III
+    n_clusters: 3              # UNSPECIFIED-DEFAULT (OQ-07): "partially separated clusters"
+    cluster_sigma_m: 120.0     # UNSPECIFIED-DEFAULT (OQ-07)
+  C:
+    name: "relay corridor"
+    geometry: "corridor"
+    length_m: 800.0            # Table III
+    lanes: 2                   # Table III
+    N_veh: [10, 16, 22]        # Table III
+    v_kmh: [30.0, 50.0]        # Table III
+    density_labels: {10: "sparse", 16: "medium", 22: "dense"}  # UNSPECIFIED-DEFAULT (OQ-24)

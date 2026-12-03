@@ -1,0 +1,14 @@
+name: Anchor-Outage Fallback Grid (18 cells, Holm-corrected)
+description: Factorial grid over envs {V0, V2_G5_bg060}, N {40,60,80}, Q {5,10}, outage
+  durations & types, 20 fresh seeds 7000-7019
+environments:
+- V0
+- V2_G5_bg060
+N_values:
+- 40
+- 60
+- 80
+Q_values:
+- 5
+- 10
+seeds: 7000-7019

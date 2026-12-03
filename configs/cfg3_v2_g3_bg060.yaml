@@ -1,0 +1,9 @@
+name: Cfg-3 (V2_G3_bg060)
+description: Intermediate 3-group highway configuration (G=3, 3 subch/CAM, bg=0.60
+  scaled)
+environment: V2_G3_bg060
+scenario: B
+G: 3
+bg_load_frac: 0.6
+bg_mode: scaled
+alpha_pl: 3.0

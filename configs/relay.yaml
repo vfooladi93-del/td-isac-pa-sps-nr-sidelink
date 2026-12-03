@@ -1,0 +1,8 @@
+name: Dedicated-Slot Relay Queue Surrogate (Scenario C)
+description: 20-seed fresh validation (seeds 4000-4019), lambda in {0.05..0.40}, delta_DS
+  in {0.10, 0.30, 0.45}
+scenario: C
+N: 16
+G: 2
+Q: 10
+seeds: 4000-4019

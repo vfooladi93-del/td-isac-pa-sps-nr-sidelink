@@ -1,0 +1,9 @@
+name: Cfg-5 (V2_G5_bg060)
+description: Primary 20 MHz 5-group highway configuration (G=5, 2 subch/CAM, bg=0.60
+  scaled, alpha=3.0)
+environment: V2_G5_bg060
+scenario: B
+G: 5
+bg_load_frac: 0.6
+bg_mode: scaled
+alpha_pl: 3.0

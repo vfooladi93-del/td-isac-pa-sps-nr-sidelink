@@ -1,0 +1,27 @@
+study,environment,N_grp,Q,N,n_seeds,seed_range,seed_role,source_csv
+Main V2 Highway Sweep (unmatched),V2_G5_bg060,5,"5,10",10..120 (15 pts),50,7000-7049,final,plot_data_n_sweep.csv
+Main V0 Saturation Sweep (unmatched),V0,2,"5,10",10..120 (15 pts),50,7000-7049,final,plot_data_n_sweep.csv
+Equal-Pool & No-Tax Sensitivity,V2_G5_bg060 & V0,"5,2","5,10","20,60,100",20,7000-7019,final (80_slots deprecated; see matched_budget_Q5/Q10),plot_data_n_sweep.csv
+Path-Loss alpha=2.2 Sensitivity,V2_G5_bg060_alpha22,5,"5,10",60,50,7000-7049,final,variants_final.csv
+Supplementary Variants V1/V2_G3/V3,V1/V2_G3/V3,"2,3,5","5,10",60,10,7000-7009,final,variants_final.csv
+Dev Variant Exploration & Parity,V0-V3,"2,3,5","5,10",60,5-10,900000-900009,development (NOT 6000-6009),variants_dev.csv;baseline_parity_dev.csv
+Cross-Scenario Density Sweep (V4),"V2_G5_bg060 (A,B,C)",5,5,4..14 veh/lane-km,50,7000-7049,final,cross_scenario_density_sweep.csv
+Q Sensitivity in V2_G5_bg060,V2_G5_bg060,5,"2,3,5,7,10,15","60,90",50,7000-7049,final,q_sweep_v2.csv
+Fallback Dev Grid (24 cells),V0 & V2_G5_bg060,"2,5","5,10","36,60,90",5,900000-900004,development,fallback_grid_dev.csv
+"Fallback Final Grid (18 cells, Holm)",V0 & V2_G5_bg060,"2,5","5,10","40,60,80",20,7000-7019,final,fallback_grid_final.csv
+Molina 5 km Validation (Default),Molina_default_dev,3.33,10,"300,600 (5 km)",10,900000-900009,development,validation_report.csv
+Molina 5 km Validation (V0 & V2),V0_G2 & V2_G5_bg060,"2,5",10,"300,600 (5 km)",10,7000-7009,final,validation_report.csv
+Gate 9 Legacy E1-E3 Main Sweeps,V0 (G2_Headline_bg080),2,"5,10,20","24,36,48,60,80,100",50,2000-2049,final (Gate 9 untouched),fig02_*;fig03_*
+Optimization Audit (FSAA-LS vs GA/SA),Offline Ns=100,2,opt (5),60,20,2000-2019,final (Stage B Item 4),sb_item4_solver_oos_20s_raw.csv;fsaals_vs_ga_sa_paired.csv
+"Placement Test (E5, 20 seeds)",V0,2,10,60,20,2000-2019,final (Stage B Item 7),sb_item7_e5_placement_20s_raw.csv
+"Mobility & Extrapolation (E8, 20 seeds)",V0,2,5,60,20,2000-2019,final (Stage B Item 7),sb_item7_e8_mobility_20s_raw.csv
+"Parameter Sensitivity (E11, 20 seeds)",V0,2,5,60,20,2000-2019,final (Stage B Item 7),sb_item7_e11_sensitivity_20s_raw.csv
+Phi Calibration & w_phy=0 Ablation,V0,2,5,"24,60,100",20,3000-3019,final (Stage B Item 2 fresh),sb_item2_wphy0_and_link_auc_20s_raw.csv
+Relay Queue Fresh Validation (Item 1),Scenario C,2,10,16,20,4000-4019,final (Stage B Item 1 fresh),sb_item1_relay_fresh_4000_20s_raw.csv
+Runtime Component Profile (Item 5),V0,2,5,"24,60,100",10,2000-2009,final (Stage B Item 5),sb_item5_runtime_profile_10s_raw.csv;runtime_components.csv
+"Matched-Budget Pool Sweeps (C1: Q=5 M=95, Q=10 M=90)",V2_G5_bg060 & V0,"5,2","5,10",10..120 (15 pts each),50,7000-7049,final (C1 matched-budget & attribution),plot_data_matched_budget.csv;crossover_points_matched_budget.csv;attribution_paired.csv
+"Anchor Election Robustness & Hysteresis (Item 6, Panel A)",V0,2,5,60,20,2000-2019,final (Stage B Item 6),sb_item6_anchor_election_20s_raw.csv;sb_item6_anchor_election_hys20_20s_raw.csv
+"Anchor Reuse & Co-Channel Pairs (Item 3, Panel B)",V0,2,5,60,10,2000-2009,final (Stage B Item 3 — separated from n=20 panels),sb_item3_anchor_reuse_10s_raw.csv;sb_item3_anchor_reuse_10s_summary.csv
+Anchor Cold-Start Time-to-Consensus (C7),V2_G5_bg060 & V0,"5,2",5,60,20,7000-7019,"final (C7 cold-start, delta_hys=0 vs 20 m)",anchor_coldstart.csv;anchor_coldstart_raw.csv
+Paired Mobility Extrapolation On vs Off (C8),V2_G5_bg060 & V0,"5,2",5,60 (v=30..130 km/h),20,7000-7019,final (C8 paired kinematic_extrapolation),mobility_extrap_paired.csv;mobility_extrap_paired_raw.csv
+"SAA Sample Size K Sensitivity (E6, K=250/500/1000)",Offline Ns=100,2,opt (5),60,5,2000-2004,final (E6 K-sweep),e6_raw_solver_study.csv;k_sensitivity_table.csv

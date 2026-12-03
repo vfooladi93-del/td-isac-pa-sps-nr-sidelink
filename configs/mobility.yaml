@@ -1,0 +1,14 @@
+name: Mobility & Kinematic Extrapolation Study
+description: Paired pasps.kinematic_extrapolation on vs off at v in {30,70,110,130}
+  km/h, N=60, 20 fresh seeds 7000-7019
+environments:
+- V0
+- V2_G5_bg060
+N: 60
+Q: 5
+v_kmh_values:
+- 30.0
+- 70.0
+- 110.0
+- 130.0
+seeds: 7000-7019

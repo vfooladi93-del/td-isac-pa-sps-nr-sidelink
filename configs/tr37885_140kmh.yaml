@@ -1,0 +1,9 @@
+name: TR 37.885 140 km/h (V3_140kmh_TR37885)
+description: 3GPP TR 37.885 high-speed highway variant at 140 km/h (G=5, bg=0.60)
+environment: V3_140kmh_TR37885
+scenario: B
+G: 5
+bg_load_frac: 0.6
+v_kmh:
+- 140.0
+- 140.0

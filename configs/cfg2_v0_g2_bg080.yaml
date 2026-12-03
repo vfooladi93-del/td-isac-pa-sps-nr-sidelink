@@ -1,0 +1,9 @@
+name: Cfg-2 (V0 / G2_Headline_bg080_scaled)
+description: Saturation-regime 2-group highway configuration (G=2, 5 subch/CAM, bg=0.80
+  scaled, alpha=3.0)
+environment: V0
+scenario: B
+G: 2
+bg_load_frac: 0.8
+bg_mode: scaled
+alpha_pl: 3.0

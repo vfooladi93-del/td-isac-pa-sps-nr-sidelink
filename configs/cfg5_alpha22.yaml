@@ -1,0 +1,8 @@
+name: Cfg-5 alpha=2.2 (V2_G5_bg060_alpha22)
+description: Cfg-5 path-loss exponent sensitivity (alpha=2.2 vs 3.0)
+environment: V2_G5_bg060_alpha22
+scenario: B
+G: 5
+bg_load_frac: 0.6
+bg_mode: scaled
+alpha_pl: 2.2
