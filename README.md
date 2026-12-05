@@ -134,5 +134,5 @@ See `CITATION.cff` or cite:
 ```
 
 ## Contact & License
-- **Corresponding Author:** Vahid Fooladi (`<corresponding-author-email-from-manuscript>`)
+- **Corresponding Author:** Dr. Nader Mokari (nader.mokari@modares.ac.ir)
 - **License:** MIT License (see `LICENSE`).
